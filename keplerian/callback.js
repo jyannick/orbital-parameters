@@ -99,6 +99,7 @@ let apogee_altitude = a * (1 + e) - earth_radius;
 let perigee_altitude = a * (1 - e) - earth_radius;
 
 orbit_description_div.text = `
+        <p>A dashed line means the orbit is below the plane of the screen.</p>
         <h2>Orbital Data</h2>
         <ul>
             <li>Orbital period: ${orbital_period_hours.toFixed(3)} hours</li>

@@ -9,6 +9,7 @@
   --omega: rgb(60, 145, 230);
   --Gomega: rgb(240, 31, 255);
   --anomaly: rgb(228, 17, 63);
+  --longitude: rgb(241, 118, 211);
   --orbit: lightgray;
   --satellite: var(--anomaly);
   --earth: silver;

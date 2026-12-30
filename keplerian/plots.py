@@ -7,7 +7,7 @@ from bokeh.plotting import figure
 
 import constants
 from colors import colors
-from datasources import earth, generate_view
+from keplerian.datasources import earth, generate_view
 
 
 def create_plot(source, x, y, depth, sat_position, title):
