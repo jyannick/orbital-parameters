@@ -11,18 +11,4 @@ body {
   color: var(--text);
 }
 
-.inputs {
-  color: var(--text-dimmed);
-}
 
-.footnote {
-  margin: 0 auto;
-}
-
-.footnote a {
-  display: block;
-  width: 100%;
-  text-align: center !important;
-  color: var(--text-dimmed);
-  font-size: small;
-}
