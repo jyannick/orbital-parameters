@@ -74,4 +74,4 @@ def generate_view(source, axis, positive):
         return indices;
     """
     )
-    return CDSView(source=source, filters=[filter])
+    return CDSView(filter=filter)

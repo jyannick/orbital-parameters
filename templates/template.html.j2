@@ -11,11 +11,9 @@
       {% block resources %}
         {% block css_resources %}
           {{ bokeh_css | indent(8) if bokeh_css }}
-          <LINK href='style.css' rel='stylesheet' type='text/css'>
         {% endblock %}
         {% block js_resources %}
           {{ bokeh_js | indent(8) if bokeh_js }}
-          <script src="script.js"></script> 
         {% endblock %}
       {% endblock %}
       {% block postamble %}{% endblock %}

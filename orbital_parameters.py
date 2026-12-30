@@ -1,5 +1,7 @@
+from bokeh.events import DocumentReady
+from bokeh.io import curdoc
 from bokeh.layouts import column, gridplot, layout
-from bokeh.models import Div, Button
+from bokeh.models import Div, Button, GlobalImportedStyleSheet
 from bokeh.models.callbacks import CustomJS
 
 from bokeh.plotting import save, output_file
@@ -9,6 +11,8 @@ import plots
 import constants
 import datasources
 import widgets
+
+OUTPUT = "index.html"
 
 # Set up widgets
 sma_widget, sma = widgets.build_orbital_parameter(
@@ -25,7 +29,7 @@ eccentricity_widget, eccentricity = widgets.build_orbital_parameter(
     start=0,
     end=1,
     step=0.01,
-    css_class="ecc",
+    css_class="eccentricity",
 )
 aop_widget, aop = widgets.build_orbital_parameter(
     title="ω: argument of perigee (deg)",
@@ -41,7 +45,7 @@ inclination_widget, inclination = widgets.build_orbital_parameter(
     start=0,
     end=180,
     step=1,
-    css_class="inc",
+    css_class="inclination",
 )
 raan_widget, raan = widgets.build_orbital_parameter(
     title="Ω: right ascension of ascending node (deg)",
@@ -168,13 +172,14 @@ intro = Div(
     sizing_mode="stretch_width",
 )
 
-button = Button(label="Update", css_classes=["update_button"], width=1, height=1)
-button.js_on_click(CustomJS(args=callback_args, code=sliders_callback_code))
+doc = curdoc()
+doc.add_root(layout(intro, plots, stylesheets=[GlobalImportedStyleSheet(url="style.css")]))
+doc.js_on_event(DocumentReady, CustomJS(args=callback_args, code=sliders_callback_code))
 
 _env = Environment(loader=FileSystemLoader("templates"))
-output_file("index.html")
-save(
-    layout(intro, button, plots),
+output_file(OUTPUT)
+save(doc,
     title="Orbital Parameters Visualization",
     template=_env.get_template("template.html.j2"),
 )
+print(f"Generated file {OUTPUT}")

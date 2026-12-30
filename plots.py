@@ -2,7 +2,7 @@ from numpy import pi
 
 from bokeh.models import LabelSet, Band
 from bokeh.models.annotations import Arrow, Label, Span
-from bokeh.models.arrow_heads import VeeHead
+from bokeh.models import VeeHead
 from bokeh.plotting import figure
 
 import constants
@@ -14,8 +14,8 @@ def create_plot(source, x, y, depth, sat_position, title):
     depth_is_positive = depth.startswith("+")
     depth_coordinate = depth[1]
     plot = figure(
-        plot_height=400,
-        plot_width=400,
+        height=400,
+        width=400,
         title=title,
         match_aspect=True,
         aspect_scale=1,
@@ -37,7 +37,7 @@ def create_plot(source, x, y, depth, sat_position, title):
         line_dash="dashed",
         line_color=colors["orbit"],
     )
-    plot.circle(
+    plot.scatter(
         x,
         y,
         source=source,
@@ -45,7 +45,7 @@ def create_plot(source, x, y, depth, sat_position, title):
         size=5,
         color=colors["orbit"],
     )
-    plot.circle(
+    plot.scatter(
         x,
         y,
         source=sat_position,
