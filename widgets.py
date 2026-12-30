@@ -12,7 +12,8 @@ def build_orbital_parameter(title, css_class, start, end, step, value):
         step=step,
         css_classes=["slider", f"{css_class}_slider"],
         stylesheets=[
-            InlineStyleSheet(css=f"""
+            InlineStyleSheet(
+                css=f"""
                 :host {{
                     color: var(--{css_class});
                 }}
@@ -24,8 +25,10 @@ def build_orbital_parameter(title, css_class, start, end, step, value):
                 .noUi-base {{
                     background-color: var(--elements-background);
                 }}
-            """)],
-        )
+            """
+            )
+        ],
+    )
 
     spinner = Spinner(
         low=start,
@@ -34,12 +37,16 @@ def build_orbital_parameter(title, css_class, start, end, step, value):
         step=step,
         width=80,
         css_classes=["spinner", f"{css_class}_spinner"],
-        stylesheets=[InlineStyleSheet(css="""
+        stylesheets=[
+            InlineStyleSheet(
+                css="""
             input {
                 background-color: var(--elements-background) !important;
                 color: var(--text);
             }
-            """)]
+            """
+            )
+        ],
     )
     spinner.js_link("value", slider, "value")
     slider.js_link("value", spinner, "value")
